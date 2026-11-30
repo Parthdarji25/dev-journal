@@ -2,7 +2,8 @@
   "title": "Frontend Engineering Mastery",
   "description": "",
   "order": [
-    "phase-0-how-to-use-this-document.md"
+    "phase-0-how-to-use-this-document.md",
+    "part-a-web-foundations.md"
   ],
   "html": {}
 }
