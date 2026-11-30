@@ -3,7 +3,8 @@
   "description": "",
   "order": [
     "phase-0-how-to-use-this-document.md",
-    "part-a-web-foundations.md"
+    "part-a-web-foundations.md",
+    "phase-2-html.md"
   ],
   "html": {}
 }
