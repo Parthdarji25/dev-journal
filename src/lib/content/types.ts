@@ -59,6 +59,14 @@ export interface Question extends ItemBase {
   body: string;
 }
 
+export interface DirectoryEntry extends ItemBase {
+  /** One line: what the topic is. */
+  summary: string;
+  resources: { title: string; url: string }[];
+  /** The short explanation, as markdown. */
+  body: string;
+}
+
 export interface CheatSheet extends ItemBase {
   format: Format;
   description: string;
@@ -75,6 +83,7 @@ export interface Content {
   courses: Course[];
   roadmaps: Roadmap[];
   mindMaps: MindMap[];
+  directory: DirectoryEntry[];
   questions: Question[];
   cheatSheets: CheatSheet[];
   resources: ResourceList[];

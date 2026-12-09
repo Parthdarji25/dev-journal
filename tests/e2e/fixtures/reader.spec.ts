@@ -11,7 +11,7 @@ test('home lists tracks with summaries and recently updated items', async ({ pag
   await page.goto('/');
   await expect(
     page.locator('#tracks').getByRole('link', { name: /Frontend Development/ }),
-  ).toContainText('1 course, 1 roadmap');
+  ).toContainText('1 course, 1 directory topic, 1 roadmap');
   const recent = page.locator('section[aria-labelledby="recent-title"] li');
   await expect(recent).toHaveCount(8);
   await expect(recent.first()).toContainText('Python lists');

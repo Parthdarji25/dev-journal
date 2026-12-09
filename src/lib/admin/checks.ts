@@ -9,6 +9,7 @@ import { parseResources } from '@/lib/content/markdown/parse';
 import {
   chapterFrontmatterSchema,
   cheatSheetFrontmatterSchema,
+  directoryFrontmatterSchema,
   mindMapFrontmatterSchema,
   questionFrontmatterSchema,
   resourcesFrontmatterSchema,
@@ -26,6 +27,7 @@ export interface Check {
 
 const SCHEMAS: Record<SectionSlug, z.ZodType<unknown>> = {
   'learning-notes': chapterFrontmatterSchema,
+  'learning-directory': directoryFrontmatterSchema,
   roadmaps: roadmapFrontmatterSchema,
   'mind-maps': mindMapFrontmatterSchema,
   'interview-questions': questionFrontmatterSchema,

@@ -3,6 +3,7 @@ import {
   chapterFrontmatterSchema,
   cheatSheetFrontmatterSchema,
   courseSchema,
+  directoryFrontmatterSchema,
   mindMapFrontmatterSchema,
   questionFrontmatterSchema,
   resourcesFrontmatterSchema,
@@ -23,6 +24,7 @@ import type {
   CheatSheet,
   Content,
   Course,
+  DirectoryEntry,
   MindMap,
   Question,
   ResourceList,
@@ -279,6 +281,35 @@ function loadQuestions(ctx: Ctx): Question[] {
   );
 }
 
+function loadDirectory(ctx: Ctx): DirectoryEntry[] {
+  return ctx.tracks
+    .flatMap((track) =>
+      trackFiles(ctx, 'learning-directory', track.slug, ['.md'])
+        .map((f) =>
+          guard(ctx, (): DirectoryEntry => {
+            const { data, body } = parseFrontmatter(
+              readText(f.full),
+              directoryFrontmatterSchema,
+              f.rel,
+            );
+            return {
+              track: track.slug,
+              slug: f.slug,
+              file: f.rel,
+              href: routes.directoryEntry(track.slug, f.slug),
+              title: data.title,
+              summary: data.summary,
+              resources: data.resources,
+              updated: data.updated,
+              body,
+            };
+          }),
+        )
+        .filter(defined),
+    )
+    .sort((a, b) => a.title.localeCompare(b.title));
+}
+
 function loadCheatSheets(ctx: Ctx): CheatSheet[] {
   return ctx.tracks.flatMap((track) =>
     trackFiles(ctx, 'cheat-sheets', track.slug, ['.md', '.html'])
@@ -385,6 +416,7 @@ export function loadContent(root = contentDir(), options: LoadOptions = {}): Con
     courses: loadCourses(ctx),
     roadmaps: loadRoadmaps(ctx),
     mindMaps: loadMindMaps(ctx),
+    directory: loadDirectory(ctx),
     questions: loadQuestions(ctx),
     cheatSheets: loadCheatSheets(ctx),
     resources: loadResources(ctx),

@@ -26,7 +26,13 @@ export function makeContent(files: Record<string, string> = {}, skeleton = true)
     fs.copyFileSync(path.join(REAL_CONTENT, '_meta', f), path.join(root, '_meta', f));
   }
   if (skeleton) {
-    for (const section of ['learning-notes', 'mind-maps', 'interview-questions', 'cheat-sheets']) {
+    for (const section of [
+      'learning-notes',
+      'learning-directory',
+      'mind-maps',
+      'interview-questions',
+      'cheat-sheets',
+    ]) {
       for (const t of TRACKS) {
         fs.mkdirSync(path.join(root, section, t), { recursive: true });
         fs.writeFileSync(path.join(root, section, t, '.gitkeep'), '');

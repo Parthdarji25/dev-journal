@@ -12,6 +12,7 @@ const IMAGE_EXTENSIONS = ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg'];
 /** Item file extensions allowed in each section. */
 const EXTENSIONS: Record<SectionSlug, string[]> = {
   'learning-notes': ['.md', '.html'],
+  'learning-directory': ['.md'],
   roadmaps: ['.md'],
   'mind-maps': ['.md', '.html'],
   'interview-questions': ['.md'],

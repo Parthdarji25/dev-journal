@@ -119,6 +119,7 @@ describe('paths', () => {
     expect(listCourses(files, 'dsa-python')).toEqual(['arrays']);
     expect(sectionCounts(files, SECTION_SLUGS, 'dsa-python')).toEqual({
       'learning-notes': 1,
+      'learning-directory': 0,
       roadmaps: 1,
       'mind-maps': 0,
       'interview-questions': 2,
@@ -131,6 +132,7 @@ describe('paths', () => {
     expect(pageUrl('content/learning-notes/t/c/x.md')).toBe('/learning-notes/t/c/x');
     expect(pageUrl('content/learning-notes/t/c/_course.json')).toBe('/learning-notes/t/c');
     expect(pageUrl('content/interview-questions/t/q.md')).toBe('/interview-questions/t#q');
+    expect(pageUrl('content/learning-directory/t/x.md')).toBe('/learning-directory#t--x');
     expect(pageUrl('content/roadmaps/t.md')).toBe('/roadmap/t');
     expect(pageUrl('content/cheat-sheets/t/s.html')).toBe('/cheat-sheets/t/s');
     expect(pageUrl('README.md')).toBeNull();

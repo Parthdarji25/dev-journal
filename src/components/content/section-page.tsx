@@ -7,7 +7,7 @@ import { CategoryBar } from './category-bar';
 import { TrackPanel } from './track-panel';
 
 /** What a section calls its items, for "<Track> <noun> are coming soon." */
-const EMPTY_NOUN: Record<Exclude<SectionSlug, 'learning-notes'>, string> = {
+const EMPTY_NOUN: Record<Exclude<SectionSlug, 'learning-notes' | 'learning-directory'>, string> = {
   roadmaps: 'roadmap is',
   'mind-maps': 'mind maps are',
   'interview-questions': 'questions are',
@@ -32,7 +32,7 @@ export function SectionPage({
   isIndex = false,
   children,
 }: {
-  section: Exclude<SectionSlug, 'learning-notes'>;
+  section: Exclude<SectionSlug, 'learning-notes' | 'learning-directory'>;
   track: Track;
   isIndex?: boolean;
   children: ReactNode | null;

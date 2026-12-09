@@ -8,6 +8,8 @@ export function sectionCount(content: Content, section: SectionSlug, track: stri
   switch (section) {
     case 'learning-notes':
       return content.courses.filter((c) => c.track === track).length;
+    case 'learning-directory':
+      return content.directory.filter((d) => d.track === track).length;
     case 'roadmaps':
       return content.roadmaps.find((r) => r.track === track)?.steps.length ?? 0;
     case 'mind-maps':
@@ -24,6 +26,7 @@ export function sectionCount(content: Content, section: SectionSlug, track: stri
 /** e.g. "2 courses, 1 roadmap" or "Coming soon". */
 export function trackSummary(content: Content, track: string): string {
   const courses = sectionCount(content, 'learning-notes', track);
+  const topics = sectionCount(content, 'learning-directory', track);
   const hasRoadmap = sectionCount(content, 'roadmaps', track) > 0;
   const maps = sectionCount(content, 'mind-maps', track);
   const questions = sectionCount(content, 'interview-questions', track);
@@ -31,6 +34,7 @@ export function trackSummary(content: Content, track: string): string {
   const links = sectionCount(content, 'resources', track);
   const parts = [
     courses && plural(courses, 'course'),
+    topics && plural(topics, 'directory topic'),
     hasRoadmap && '1 roadmap',
     maps && plural(maps, 'mind map'),
     questions && plural(questions, 'question'),
@@ -55,6 +59,17 @@ export function recentItems(content: Content, limit = 8): RecentItem[] {
             }
           : null,
       ),
+    ),
+    ...content.directory.map((d) =>
+      d.updated
+        ? {
+            section: 'learning-directory' as const,
+            track: d.track,
+            title: d.title,
+            href: d.href,
+            updated: d.updated,
+          }
+        : null,
     ),
     ...content.roadmaps.map((r) =>
       r.updated
@@ -126,8 +141,8 @@ export function pagePaths(
   const paths = new Set<string>(['/']);
   for (const [section, route] of Object.entries(sectionRoutes)) {
     paths.add(route);
-    // Learning Notes has no page per track: its index filters the tracks in place.
-    if (section === 'learning-notes') continue;
+    // Learning Notes and the Directory have no page per track: they filter the tracks in place.
+    if (section === 'learning-notes' || section === 'learning-directory') continue;
     for (const t of content.tracks) paths.add(`${route}/${t.slug}`);
   }
   for (const t of content.tracks) paths.add(`/tracks/${t.slug}`);
@@ -153,6 +168,10 @@ export function sectionItems(content: Content, section: SectionSlug, track: stri
       return content.courses
         .filter((c) => c.track === track)
         .map((c) => ({ title: c.title, href: c.href }));
+    case 'learning-directory':
+      return content.directory
+        .filter((d) => d.track === track)
+        .map((d) => ({ title: d.title, href: d.href }));
     case 'roadmaps':
       return (content.roadmaps.find((r) => r.track === track)?.steps ?? []).map((s, i) => ({
         title: s.title,

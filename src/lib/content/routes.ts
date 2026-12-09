@@ -3,6 +3,7 @@ import type { SectionSlug } from '@/lib/schema';
 /** URL base of each section. Content folders and URLs differ only for roadmaps. */
 export const SECTION_ROUTES: Record<SectionSlug, string> = {
   'learning-notes': '/learning-notes',
+  'learning-directory': '/learning-directory',
   roadmaps: '/roadmap',
   'mind-maps': '/mind-maps',
   'interview-questions': '/interview-questions',
@@ -20,6 +21,8 @@ export const routes = {
     `/learning-notes/${track}/${course}/${chapter}`,
   mindMap: (track: string, map: string) => `/mind-maps/${track}/${map}`,
   cheatSheet: (track: string, sheet: string) => `/cheat-sheets/${track}/${sheet}`,
+  /** Directory topics are anchors on the one A to Z page. */
+  directoryEntry: (track: string, slug: string) => `/learning-directory#${track}--${slug}`,
   /** Questions have no page of their own; they are anchors on the track page. */
   question: (track: string, slug: string) => `/interview-questions/${track}#${slug}`,
 };

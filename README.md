@@ -55,6 +55,7 @@ Everything is in `/content`. File names are lowercase kebab-case with no number 
 content/
   _meta/tracks.json, sections.json
   learning-notes/<track>/<course>/_course.json + chapter files
+  learning-directory/<track>/<slug>.md
   roadmaps/<track>.md
   mind-maps/<track>/<slug>.md or .html
   interview-questions/<track>/<slug>.md
@@ -62,18 +63,19 @@ content/
   resources/<track>.md
 ```
 
-| Item               | Format                                                                                                                           |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| Tracks             | `_meta/tracks.json`: slug, name, shortName, description, order, colours. Add a track here and create its folders; no code change |
-| Course             | `_course.json`: title, description, `order` (chapter file names), `html` (title, description, tags per HTML chapter)             |
-| Chapter            | Markdown with front matter: `title`, optional `description`, `tags`, `type` (`note`, `problem` or `case-study`)                  |
-| Problem            | Adds `difficulty`, `companies`, `topic`. Body sections: Problem, Approach, Solution, Complexity (`Time:` and `Space:` lines)     |
-| Case study         | Every H2 section becomes one step                                                                                                |
-| Roadmap            | One file per track: an ordered list of `**Step title** - description`                                                            |
-| Mind map           | `# root`, `##` branches, list items as leaves                                                                                    |
-| Interview question | Front matter `question`, `difficulty`, `companies`, `tags`; the body is the answer                                               |
-| Cheat sheet        | H2 groups, each with a `Code` and `What it does` table                                                                           |
-| Resources          | List items: `[Title](url) - type: docs/course/video/book - note`                                                                 |
+| Item               | Format                                                                                                                                                                                                        |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tracks             | `_meta/tracks.json`: slug, name, shortName, description, order, colours. Add a track here and create its folders; no code change                                                                              |
+| Course             | `_course.json`: title, description, `order` (chapter file names), `html` (title, description, tags per HTML chapter)                                                                                          |
+| Chapter            | Markdown with front matter: `title`, optional `description`, `tags`, `type` (`note`, `problem` or `case-study`)                                                                                               |
+| Problem            | Adds `difficulty`, `companies`, `topic`. Body sections: Problem, Approach, Solution, Complexity (`Time:` and `Space:` lines)                                                                                  |
+| Case study         | Every H2 section becomes one step                                                                                                                                                                             |
+| Directory topic    | One file per topic, listed A to Z on `/learning-directory` with its track. Front matter `title`, `summary` (one line: what it is), `resources` (list of `title` and `url`); the body is the short explanation |
+| Roadmap            | One file per track: an ordered list of `**Step title** - description`                                                                                                                                         |
+| Mind map           | `# root`, `##` branches, list items as leaves                                                                                                                                                                 |
+| Interview question | Front matter `question`, `difficulty`, `companies`, `tags`; the body is the answer                                                                                                                            |
+| Cheat sheet        | H2 groups, each with a `Code` and `What it does` table                                                                                                                                                        |
+| Resources          | List items: `[Title](url) - type: docs/course/video/book - note`                                                                                                                                              |
 
 Markdown callouts use `> [!TIP]`, `> [!NOTE]` and `> [!WARNING]`. Raw HTML inside markdown is not rendered. Test fixtures live only in `tests/fixtures`.
 

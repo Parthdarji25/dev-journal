@@ -16,6 +16,20 @@ describe('validateContent', () => {
     expect(report.warnings).toEqual([]);
   });
 
+  it('flags a directory topic without a summary and an unknown directory track', () => {
+    expect(
+      messages(
+        makeContent({
+          'learning-directory/frontend-development/dom.md': md({ title: 'DOM' }),
+          'learning-directory/devops/x.md': md({ title: 'X', summary: 'S' }),
+        }),
+      ),
+    ).toEqual([
+      expect.stringMatching(/learning-directory\/devops: unknown track folder "devops"/),
+      expect.stringMatching(/learning-directory\/frontend-development\/dom\.md: .*summary/),
+    ]);
+  });
+
   it('passes an empty skeleton', () => {
     expect(messages(makeContent())).toEqual([]);
   });

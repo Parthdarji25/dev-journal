@@ -80,3 +80,9 @@ test('pages declare a canonical URL and description', async ({ page }) => {
     /\/og-image\.png$/,
   );
 });
+
+test('learning directory shows its coming-soon state', async ({ page }) => {
+  await page.goto('/learning-directory');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Learning Directory');
+  await expect(page.getByText('The directory is coming soon.')).toBeVisible();
+});

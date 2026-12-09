@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { EmptyState } from '@/components/ui/empty-state';
 import { containerClass } from '@/components/ui/styles';
 import { TrackMark } from '@/components/ui/track-mark';
-import { getContent, routes, sectionItems } from '@/lib/content';
+import { getContent, routes, sectionItems, SECTION_ROUTES } from '@/lib/content';
 import { pageMetadata } from '@/lib/metadata';
 import { trackClass } from '@/lib/nav';
 import type { SectionSlug } from '@/lib/schema';
@@ -23,10 +23,10 @@ export async function generateMetadata({ params }: Props) {
   return t ? pageMetadata(t.name, t.description, routes.track(t.slug)) : {};
 }
 
-/** Learning Notes has no per-track page; its index has one panel per track. */
+/** Learning Notes and the Directory have no per-track page; they filter the tracks in place. */
 function sectionHref(section: SectionSlug, track: string): string {
-  return section === 'learning-notes'
-    ? `/learning-notes#${track}`
+  return section === 'learning-notes' || section === 'learning-directory'
+    ? `${SECTION_ROUTES[section]}#${track}`
     : routes.sectionTrack(section, track);
 }
 

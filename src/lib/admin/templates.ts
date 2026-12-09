@@ -72,6 +72,16 @@ The interesting parts in detail.
 What was chosen, and what it costs.
 `;
 
+const DIRECTORY = `---
+summary: One line saying what this topic is.
+resources:
+  - title: MDN Web Docs
+    url: https://developer.mozilla.org/
+---
+
+A short explanation in plain words: what it is, why it matters, and one small example.
+`;
+
 const MIND_MAP = `# Root topic
 
 ## Branch
@@ -114,6 +124,8 @@ export function templateFor(section: SectionSlug, track: string): string {
       if (track === 'dsa-python') return PROBLEM;
       if (track === 'system-design') return CASE_STUDY;
       return NOTE;
+    case 'learning-directory':
+      return DIRECTORY;
     case 'mind-maps':
       return MIND_MAP;
     case 'interview-questions':

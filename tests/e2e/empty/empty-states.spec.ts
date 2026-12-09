@@ -18,16 +18,16 @@ test('home shows coming-soon states everywhere', async ({ page }) => {
   for (const card of await cards.all()) await expect(card).toContainText('Coming soon');
   await expect(
     page.locator('section[aria-labelledby="sections-title"]').getByRole('link'),
-  ).toHaveCount(6);
+  ).toHaveCount(7);
   await expect(page.getByText('Nothing yet, coming soon.')).toBeVisible();
 });
 
 for (const track of TRACKS) {
-  test(`track hub ${track} shows six coming-soon sections`, async ({ page }) => {
+  test(`track hub ${track} shows seven coming-soon sections`, async ({ page }) => {
     await page.goto(`/tracks/${track}`);
     await expect(
       page.locator('main section[aria-labelledby$="-title"]').filter({ hasText: 'Coming soon' }),
-    ).toHaveCount(6);
+    ).toHaveCount(7);
     await expect(
       page.getByRole('navigation', { name: 'Other tracks' }).getByRole('link'),
     ).toHaveCount(4);

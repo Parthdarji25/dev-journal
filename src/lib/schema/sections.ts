@@ -26,6 +26,22 @@ export const questionFrontmatterSchema = z.object({
   updated: dateSchema.optional(),
 });
 
+/** A Learning Directory topic: the term, what it is in one line, and links to read more. */
+export const directoryFrontmatterSchema = z.object({
+  title: z.string().trim().min(1),
+  summary: z.string().trim().min(1, 'summary is required: say what the topic is in one line'),
+  resources: z
+    .array(
+      z.object({
+        title: z.string().trim().min(1),
+        url: z.url({ protocol: /^https?$/, message: 'must be an http(s) URL' }),
+      }),
+    )
+    .default([]),
+  updated: dateSchema.optional(),
+});
+export type DirectoryResource = { title: string; url: string };
+
 export const resourceLinkSchema = z.object({
   title: z.string().trim().min(1),
   url: z.url({ protocol: /^https?$/, message: 'must be an http(s) URL' }),

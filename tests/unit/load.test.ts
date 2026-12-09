@@ -13,7 +13,8 @@ describe('empty content', () => {
   it('loads the skeleton as empty lists without errors', () => {
     const content = loadContent(makeContent());
     expect(content.tracks).toHaveLength(5);
-    expect(content.sections).toHaveLength(6);
+    expect(content.sections).toHaveLength(7);
+    expect(content.directory).toEqual([]);
     expect(content.courses).toEqual([]);
     expect(content.roadmaps).toEqual([]);
     expect(content.mindMaps).toEqual([]);
@@ -90,6 +91,15 @@ describe('fixtures', () => {
       ['http', 'md', 'HTTP'],
       ['rest-overview', 'html', 'REST overview'],
     ]);
+    expect(content.directory.map((d) => [d.track, d.slug, d.title])).toEqual([
+      ['backend-development', 'api-gateway', 'API Gateway'],
+      ['frontend-development', 'dom-manipulation', 'DOM Manipulation'],
+    ]);
+    expect(content.directory[0]?.resources).toEqual([]);
+    expect(content.directory[1]?.resources).toHaveLength(1);
+    expect(content.directory[1]?.href).toBe(
+      '/learning-directory#frontend-development--dom-manipulation',
+    );
     expect(content.questions.map((q) => q.companies)).toEqual([[], ['Acme Corp']]);
     expect(content.cheatSheets.find((s) => s.slug === 'python-lists')?.groups.at(-1)).toEqual({
       title: 'Empty group',
@@ -108,8 +118,12 @@ describe('fixtures', () => {
     expect(sectionCount(content, 'learning-notes', 'frontend-development')).toBe(1);
     expect(sectionCount(content, 'roadmaps', 'frontend-development')).toBe(3);
     expect(sectionCount(content, 'resources', 'backend-development')).toBe(4);
-    expect(trackSummary(content, 'frontend-development')).toBe('1 course, 1 roadmap');
-    expect(trackSummary(content, 'backend-development')).toBe('2 mind maps, 4 resources');
+    expect(trackSummary(content, 'frontend-development')).toBe(
+      '1 course, 1 directory topic, 1 roadmap',
+    );
+    expect(trackSummary(content, 'backend-development')).toBe(
+      '1 directory topic, 2 mind maps, 4 resources',
+    );
     expect(trackSummary(content, 'dsa-python')).toBe('1 course, 2 cheat sheets');
   });
 

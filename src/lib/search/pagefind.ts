@@ -75,7 +75,13 @@ export function cleanUrl(url: string): string {
 }
 
 /** Pages whose headings are separate items, so each heading becomes its own result. */
-const EXPAND_SUB_RESULTS = new Set(['interview-questions']);
+const EXPAND_SUB_RESULTS = new Set(['interview-questions', 'learning-directory']);
+
+/** Directory topics of every track share one page; their anchors are "<track>--<topic>". */
+function trackOf(section: string, url: string, pageTrack: string | undefined) {
+  if (section !== 'learning-directory') return pageTrack;
+  return url.split('#')[1]?.split('--')[0] || pageTrack;
+}
 
 /** Turns Pagefind result data into palette rows. */
 export function toSearchResults(data: PagefindResultData[]): SearchResult[] {
@@ -92,7 +98,7 @@ export function toSearchResults(data: PagefindResultData[]): SearchResult[] {
           title: s.title,
           excerpt: s.excerpt,
           section,
-          track,
+          track: trackOf(section, s.url, track),
         }));
       }
     }
@@ -140,5 +146,7 @@ export async function search(term: string, filters: SearchFilters): Promise<Sear
     throw error;
   }
   const data = await Promise.all(results.slice(0, MAX_RESULTS).map((r) => r.data()));
-  return toSearchResults(data);
+  const found = toSearchResults(data);
+  // Directory pages hold every track, so the page-level track filter is applied to each topic.
+  return active.track ? found.filter((r) => !r.track || r.track === active.track) : found;
 }

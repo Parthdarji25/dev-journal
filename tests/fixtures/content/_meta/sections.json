@@ -7,38 +7,45 @@
     "order": 1
   },
   {
+    "slug": "learning-directory",
+    "name": "Learning Directory",
+    "description": "An A to Z of topics: what each one is, a short explanation and links to learn more.",
+    "group": "learn",
+    "order": 2
+  },
+  {
     "slug": "roadmaps",
     "name": "Roadmap",
     "description": "The steps to follow, in order, for each track.",
     "group": "learn",
-    "order": 2
+    "order": 3
   },
   {
     "slug": "mind-maps",
     "name": "Mind Maps",
     "description": "Topics laid out as branching maps.",
     "group": "learn",
-    "order": 3
+    "order": 4
   },
   {
     "slug": "interview-questions",
     "name": "Interview Questions",
     "description": "Questions with answers, filterable by company and difficulty.",
     "group": "practice",
-    "order": 4
+    "order": 5
   },
   {
     "slug": "cheat-sheets",
     "name": "Cheat Sheets",
     "description": "Code snippets and what each one does.",
     "group": "practice",
-    "order": 5
+    "order": 6
   },
   {
     "slug": "resources",
     "name": "Resources",
     "description": "Docs, courses, videos and books worth keeping.",
     "group": "learn",
-    "order": 6
+    "order": 7
   }
 ]

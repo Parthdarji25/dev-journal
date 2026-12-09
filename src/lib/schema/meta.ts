@@ -29,6 +29,7 @@ export const tracksSchema = z
 
 export const SECTION_SLUGS = [
   'learning-notes',
+  'learning-directory',
   'roadmaps',
   'mind-maps',
   'interview-questions',

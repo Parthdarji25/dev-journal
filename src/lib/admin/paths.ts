@@ -157,6 +157,8 @@ export function pageUrl(path: string): string | null {
       return a && b ? `/${section}/${a}/${strip(b)}` : null;
     case 'interview-questions':
       return a && b ? `/interview-questions/${a}#${strip(b)}` : null;
+    case 'learning-directory':
+      return a && b ? `/learning-directory#${a}--${strip(b)}` : null;
     case 'roadmaps':
       return a ? `/roadmap/${strip(a)}` : null;
     case 'resources':

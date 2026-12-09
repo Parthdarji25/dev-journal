@@ -24,6 +24,7 @@ test.describe('desktop header', () => {
     await expect(panel.getByRole('link').first()).toBeFocused();
     await expect(panel.getByRole('link')).toHaveText([
       /Learning Notes/,
+      /Learning Directory/,
       /Roadmap/,
       /Mind Maps/,
       /Resources/,

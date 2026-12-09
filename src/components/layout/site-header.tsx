@@ -168,7 +168,7 @@ export function SiteHeader({ nav, siteName }: { nav: NavGroup[]; siteName: strin
             type="button"
             onClick={openSearch}
             {...searchPrefetch}
-            className="hidden min-h-11 w-64 items-center gap-2 rounded-md border border-border bg-surface px-3 text-sm text-muted transition-colors hover:bg-nav-active hover:text-text md:inline-flex lg:w-80"
+            className="hidden min-h-11 w-44 items-center gap-2 rounded-md border border-border bg-surface px-3 text-sm text-muted transition-colors hover:bg-nav-active hover:text-text md:inline-flex lg:w-64 xl:w-80"
           >
             <Search aria-hidden className="size-4" />
             <span>Search everything...</span>

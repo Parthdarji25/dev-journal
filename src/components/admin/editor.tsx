@@ -636,7 +636,12 @@ export function Editor(props: EditorProps) {
   }
 
   const set = (patch: Partial<Fields>) => setFields((f) => ({ ...f, ...patch }));
-  const titleLabel = section === 'interview-questions' ? 'Question' : 'Title';
+  const titleLabel =
+    section === 'interview-questions'
+      ? 'Question'
+      : section === 'learning-directory'
+        ? 'Topic'
+        : 'Title';
   const files = plan?.rows.length ?? 0;
   const currentHtml =
     path && existingFormat === 'html'

@@ -146,6 +146,9 @@
 .s-learning-notes {
   --sc: #4338ca;
 }
+.s-learning-directory {
+  --sc: #be123c;
+}
 .s-roadmaps {
   --sc: #b45309;
 }
@@ -163,6 +166,9 @@
 }
 .dark .s-learning-notes {
   --sc: #a5b4fc;
+}
+.dark .s-learning-directory {
+  --sc: #fda4af;
 }
 .dark .s-roadmaps {
   --sc: #fcd34d;

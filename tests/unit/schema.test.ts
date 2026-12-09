@@ -1,10 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { letterOf } from '@/lib/directory';
 import {
   chapterFrontmatterSchema,
   courseSchema,
   dateSchema,
+  directoryFrontmatterSchema,
   questionFrontmatterSchema,
   resourceLinkSchema,
   sectionsSchema,
@@ -29,9 +31,9 @@ describe('_meta files', () => {
     expect(tracks[0]?.color).toEqual({ light: '#C2410C', dark: '#FDBA74' });
   });
 
-  it('sections.json holds all six sections', () => {
+  it('sections.json holds all seven sections', () => {
     const sections = sectionsSchema.parse(readMeta('sections.json'));
-    expect(sections).toHaveLength(6);
+    expect(sections).toHaveLength(7);
     expect(sections.filter((s) => s.group === 'practice').map((s) => s.slug)).toEqual([
       'interview-questions',
       'cheat-sheets',
@@ -112,6 +114,33 @@ describe('learning notes', () => {
   it('rejects a missing title and an unknown type', () => {
     expect(chapterFrontmatterSchema.safeParse({}).success).toBe(false);
     expect(chapterFrontmatterSchema.safeParse({ title: 'x', type: 'essay' }).success).toBe(false);
+  });
+});
+
+describe('directory entries', () => {
+  it('needs a title and a one-line summary; resources default to empty', () => {
+    expect(
+      directoryFrontmatterSchema.parse({ title: 'DOM', summary: 'The page tree.' }).resources,
+    ).toEqual([]);
+    expect(directoryFrontmatterSchema.safeParse({ title: 'DOM' }).success).toBe(false);
+    expect(directoryFrontmatterSchema.safeParse({ summary: 'x' }).success).toBe(false);
+  });
+
+  it('only accepts http(s) resource links', () => {
+    const entry = (url: string) => ({ title: 'T', summary: 'S', resources: [{ title: 'R', url }] });
+    expect(directoryFrontmatterSchema.safeParse(entry('https://example.com/a')).success).toBe(true);
+    expect(directoryFrontmatterSchema.safeParse(entry('javascript:alert(1)')).success).toBe(false);
+    expect(directoryFrontmatterSchema.safeParse(entry('not a url')).success).toBe(false);
+  });
+});
+
+describe('directory letters', () => {
+  it('files topics under their first letter, ignoring accents and case', () => {
+    expect(letterOf('DOM Manipulation')).toBe('D');
+    expect(letterOf('  event loop')).toBe('E');
+    expect(letterOf('Éclair')).toBe('E');
+    expect(letterOf('3D transforms')).toBe('#');
+    expect(letterOf('日本語')).toBe('#');
   });
 });
 
