@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 365" width="640" height="365" font-family="Arial, sans-serif">
+<rect width="640" height="365" fill="#ffffff"/>
+<rect x="15" y="15" width="295" height="160" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2" />
+<text x="163" y="40" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="700">static (default)</text>
+<rect x="35" y="55" width="255" height="28" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="2" />
+<rect x="35" y="90" width="255" height="28" rx="8" fill="#93c5fd" stroke="#334155" stroke-width="2" />
+<rect x="35" y="125" width="255" height="28" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="2" />
+<rect x="330" y="15" width="295" height="160" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2" />
+<text x="478" y="40" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="700">relative: nudged, space kept</text>
+<rect x="350" y="55" width="255" height="28" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="2" />
+<rect x="350" y="90" width="200" height="28" rx="8" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="390" y="102" width="200" height="28" rx="8" fill="#93c5fd" stroke="#334155" stroke-width="2" />
+<rect x="350" y="135" width="255" height="28" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="2" />
+<rect x="15" y="190" width="295" height="160" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2" />
+<text x="163" y="215" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="700">absolute: inside positioned parent</text>
+<rect x="40" y="230" width="245" height="100" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="2" />
+<rect x="205" y="238" width="72" height="30" rx="8" fill="#93c5fd" stroke="#334155" stroke-width="2" />
+<text x="120" y="310" font-size="13" fill="#0f172a" text-anchor="middle">parent: relative</text>
+<rect x="330" y="190" width="295" height="160" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2" />
+<text x="478" y="215" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="700">fixed / sticky: stays on screen</text>
+<rect x="350" y="230" width="255" height="28" rx="8" fill="#93c5fd" stroke="#334155" stroke-width="2" />
+<text x="477" y="249" font-size="13" fill="#0f172a" text-anchor="middle">header</text>
+<rect x="350" y="268" width="255" height="28" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="2" />
+<rect x="350" y="304" width="255" height="28" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="2" />
+<text x="477" y="323" font-size="13" fill="#0f172a" text-anchor="middle">content scrolls under it</text>
+</svg>

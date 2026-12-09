@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 315" width="640" height="315" font-family="Arial, sans-serif">
+<rect width="640" height="315" fill="#ffffff"/>
+<text x="20" y="30" font-size="16" fill="#0f172a" text-anchor="start" font-weight="700">block: each takes a full row</text>
+<rect x="20" y="45" width="600" height="32" rx="8" fill="#bfdbfe" stroke="#334155" stroke-width="2" />
+<rect x="20" y="85" width="600" height="32" rx="8" fill="#bfdbfe" stroke="#334155" stroke-width="2" />
+<text x="20" y="150" font-size="16" fill="#0f172a" text-anchor="start" font-weight="700">inline: flows with the text, ignores width and height</text>
+<text x="20" y="182" font-size="16" fill="#0f172a" text-anchor="start">Some text with</text>
+<rect x="140" y="166" width="70" height="22" rx="8" fill="#fde68a" stroke="#334155" stroke-width="2" />
+<text x="220" y="182" font-size="16" fill="#0f172a" text-anchor="start">inside the sentence.</text>
+<text x="20" y="225" font-size="16" fill="#0f172a" text-anchor="start" font-weight="700">inline-block: sits in a row and accepts a size</text>
+<rect x="20" y="240" width="115" height="55" rx="8" fill="#bbf7d0" stroke="#334155" stroke-width="2" />
+<rect x="150" y="240" width="115" height="55" rx="8" fill="#bbf7d0" stroke="#334155" stroke-width="2" />
+<rect x="280" y="240" width="115" height="55" rx="8" fill="#bbf7d0" stroke="#334155" stroke-width="2" />
+</svg>

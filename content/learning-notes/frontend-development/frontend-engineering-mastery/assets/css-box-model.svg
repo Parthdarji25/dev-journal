@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Arial, sans-serif">
+<rect width="640" height="360" fill="#ffffff"/>
+<rect x="20" y="20" width="600" height="320" rx="8" fill="#fed7aa" stroke="#334155" stroke-width="2" />
+<text x="320" y="45" font-size="18" fill="#0f172a" text-anchor="middle">margin (space outside)</text>
+<rect x="80" y="60" width="480" height="240" rx="8" fill="#fde68a" stroke="#334155" stroke-width="2" />
+<text x="320" y="85" font-size="18" fill="#0f172a" text-anchor="middle">border</text>
+<rect x="140" y="100" width="360" height="160" rx="8" fill="#bbf7d0" stroke="#334155" stroke-width="2" />
+<text x="320" y="127" font-size="18" fill="#0f172a" text-anchor="middle">padding (space inside)</text>
+<rect x="200" y="145" width="240" height="75" rx="8" fill="#bfdbfe" stroke="#334155" stroke-width="2" />
+<text x="320" y="189" font-size="20" fill="#0f172a" text-anchor="middle" font-weight="700">content</text>
+</svg>
