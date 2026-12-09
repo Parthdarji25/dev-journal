@@ -5,7 +5,8 @@
     "phase-0-how-to-use-this-document.md",
     "part-a-web-foundations.md",
     "phase-2-html.md",
-    "phase-3-css-fundamentals.md"
+    "phase-3-css-fundamentals.md",
+    "phase-4-modern-layout-responsive-tailwind.md"
   ],
   "html": {}
 }

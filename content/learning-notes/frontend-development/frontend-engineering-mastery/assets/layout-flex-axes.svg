@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 305" width="640" height="305" font-family="Arial, sans-serif">
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#dc2626"/></marker></defs>
+<rect width="640" height="305" fill="#ffffff"/>
+<text x="320" y="28" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="700">display: flex  (flex-direction: row)</text>
+<rect x="40" y="50" width="560" height="210" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<rect x="60" y="100" width="110" height="100" rx="8" fill="#bfdbfe" stroke="#334155" stroke-width="2"/>
+<text x="115" y="157" font-size="16" fill="#0f172a" text-anchor="middle">item 1</text>
+<rect x="190" y="100" width="150" height="100" rx="8" fill="#bbf7d0" stroke="#334155" stroke-width="2"/>
+<text x="265" y="157" font-size="16" fill="#0f172a" text-anchor="middle">item 2</text>
+<rect x="360" y="100" width="90" height="100" rx="8" fill="#fde68a" stroke="#334155" stroke-width="2"/>
+<text x="405" y="157" font-size="16" fill="#0f172a" text-anchor="middle">item 3</text>
+<line x1="60" y1="240" x2="590" y2="240" stroke="#dc2626" stroke-width="3" marker-end="url(#a)"/>
+<text x="325" y="226" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700">main axis  (justify-content)</text>
+<line x1="25" y1="70" x2="25" y2="250" stroke="#dc2626" stroke-width="3" marker-end="url(#a)"/>
+<text transform="rotate(-90 14 160)" x="14" y="160" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700">cross axis</text>
+<text x="325" y="290" font-size="15" fill="#475569" text-anchor="middle">align-items works on the cross axis</text>
+</svg>
