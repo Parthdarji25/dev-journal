@@ -117,27 +117,127 @@ Content-Type: text/html
 
 ## 2. What happens when you type a URL
 
+**Analogy:** ordering a pizza. You look up the shop's address, call to confirm you reached the right place, place your order, and the shop hands back a box. Typing a URL is the same: **find the address, connect, ask, receive, show.**
+
+Say you type `https://example.com/blog` and press Enter.
+
+### The big picture
+
+```text
+ YOU                BROWSER                 INTERNET              SERVER
+  |  type a URL       |                         |                    |
+  |------------------>|  1. read the URL        |                    |
+  |                   |  2. look in own memory  |                    |
+  |                   |  3. DNS: name -> IP --->|                    |
+  |                   |<-- IP address ----------|                    |
+  |                   |  4. connect + 5. secure |<------------------>|
+  |                   |  6. HTTP request ------>|------------------->|
+  |                   |                         |   7. build page    |
+  |                   |<------------------------|<-- HTML response --|
+  |                   |  8. fetch CSS, JS, images (repeat 6 and 7)   |
+  |<------------------|  9. render the page     |                    |
+```
+
+### Step 0: know the parts of a URL
+
 ```text
  https://example.com:443/blog?page=2#top
  \___/   \_________/ \_/ \__/ \____/ \_/
  scheme     host     port path query  fragment
 ```
 
+| Part | Meaning | Example |
+|---|---|---|
+| scheme | the rules to talk with | `https` |
+| host | which computer | `example.com` |
+| port | which door on that computer (usually hidden) | `443` |
+| path | which page or file | `/blog` |
+| query | extra options | `?page=2` |
+| fragment | a spot inside the page (stays in your browser) | `#top` |
+
+### Step 1: the browser reads what you typed
+
+The browser decides: is this a URL or a search? `example.com/blog` is a URL. `best pizza near me` is sent to your search engine instead. If you left out `https://`, it adds one.
+
+### Step 2: it checks its own memory first
+
+The fastest request is the one never made. The browser looks for a saved copy of the page (the **cache**) and for a saved address (a **DNS cache**). If it finds them, it skips ahead.
+
+### Step 3: DNS turns the name into an address
+
+Computers talk using numbers (an **IP address**), not names.
+
 ```text
- 1. Press Enter
- 2. Browser reads the URL (or searches, if it is not one)
- 3. Checks its cache
- 4. DNS lookup: name -> IP address
- 5. Opens a connection (TCP)
- 6. Secures it (TLS handshake, for HTTPS)
- 7. Sends the HTTP request
- 8. Server builds and sends the response
- 9. Browser reads the HTML and requests CSS, JS, images
-10. Browser draws the page
+ Browser: "What is the IP address of example.com?"
+ DNS:     "It is 93.184.215.14"
 ```
 
+The browser asks a **DNS resolver** (usually run by your internet provider). If the resolver does not know, it asks other DNS servers until one has the answer. The answer is saved for next time.
+
+### Step 4: it opens a connection (TCP)
+
+Before sending anything, the browser and the server agree to talk. This is the **three-way handshake**, like a phone call:
+
+```text
+ Browser: "Hello, can we talk?"     (SYN)
+ Server:  "Yes. Can you hear me?"   (SYN-ACK)
+ Browser: "Yes, I can."             (ACK)
+```
+
+### Step 5: it makes the connection private (TLS)
+
+Only for `https`. The server proves who it is with a **certificate**, then both sides agree on a secret key. From now on everything is encrypted, so others on the network cannot read it. This is the padlock in your address bar.
+
+### Step 6: the browser sends the HTTP request
+
+```http
+GET /blog HTTP/1.1
+Host: example.com
+Accept: text/html
+```
+
+In plain words: "Please send me the page at `/blog`."
+
+### Step 7: the server builds the answer
+
+The server finds the page (or builds it from a database) and replies:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: text/html
+
+<!doctype html> ...
+```
+
+`200 OK` means success. A missing page gives `404`, a server problem gives `500`.
+
+### Step 8: the browser collects everything else
+
+The HTML is only the outline. As the browser reads it, it finds more files it needs (CSS, JavaScript, images, fonts) and sends a new request for each, repeating steps 6 and 7. Files that load on the same connection save the time of reconnecting.
+
+### Step 9: the browser draws the page
+
+With the HTML, CSS and JavaScript in hand, the browser builds the page you see. That is the next section.
+
+### Summary table
+
+| # | Step | Who does it | Plain-words version |
+|---|---|---|---|
+| 1 | Read the URL | Browser | "Is this a website or a search?" |
+| 2 | Check the cache | Browser | "Do I already have this?" |
+| 3 | DNS lookup | DNS server | "What is the address?" |
+| 4 | TCP connection | Browser and server | "Can we talk?" |
+| 5 | TLS handshake | Browser and server | "Let's make it private." |
+| 6 | HTTP request | Browser | "Please send me this page." |
+| 7 | HTTP response | Server | "Here it is." |
+| 8 | Fetch extra files | Browser | "Now the styles, scripts and images." |
+| 9 | Render | Browser | "Draw the page." |
+
+> [!TIP]
+> Watch it happen: open DevTools (`F12`), choose the **Network** tab, reload the page, and click the first request. The Headers tab shows steps 6 and 7. The Timing tab shows DNS, connection, TLS and waiting as separate bars.
+
 > [!NOTE]
-> Newer sites often use HTTP/3, which replaces steps 5 and 6 with one combined connection called QUIC. The `#fragment` is never sent to the server.
+> Newer sites often use HTTP/3, which combines steps 4 and 5 into one faster connection called QUIC. The `#fragment` is never sent to the server.
 
 ## 3. How a browser renders a page
 
