@@ -44,17 +44,19 @@ export function Toc({ entries }: { entries: TocEntry[] }) {
   if (entries.length === 0) return null;
   return (
     <nav aria-label="On this page">
-      <p className="mb-2 text-xs font-semibold tracking-wider text-muted uppercase">On this page</p>
-      <ul className="space-y-0.5 border-l border-border text-sm">
+      <p className="mb-3 font-mono text-xs font-semibold tracking-wider text-muted uppercase">
+        On this page
+      </p>
+      <ul className="max-h-[calc(100vh-10rem)] space-y-0.5 overflow-y-auto border-l border-border text-sm">
         {entries.map((e) => (
           <li key={e.id}>
             <a
               href={`#${e.id}`}
               aria-current={active === e.id ? 'location' : undefined}
-              className={`-ml-px flex min-h-9 items-center border-l-2 py-1 ${e.depth === 3 ? 'pl-6' : 'pl-3'} ${
+              className={`-ml-px flex min-h-9 items-center border-l-2 py-1 leading-snug transition-colors ${e.depth === 3 ? 'pl-6 text-[13px]' : 'pl-3'} ${
                 active === e.id
-                  ? 'border-text font-semibold text-text'
-                  : 'border-transparent text-muted hover:text-text'
+                  ? 'border-(--tc) font-semibold text-text'
+                  : 'border-transparent text-muted hover:border-border hover:text-text'
               }`}
             >
               {e.text}

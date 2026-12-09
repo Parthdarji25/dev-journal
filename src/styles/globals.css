@@ -20,6 +20,7 @@
   --muted: #5b6370;
   --nav-active: #e2e7ee;
   --ring: #1d4ed8;
+  --code-bg: #fbfcfd;
 
   /* Change status: AA contrast on bg, surface and panel. */
   --status-added: #166534;
@@ -39,6 +40,7 @@
   --muted: #9aa1ad;
   --nav-active: #232733;
   --ring: #93c5fd;
+  --code-bg: #0b0d11;
 
   --status-added: #4ade80;
   --status-modified: #fbbf24;
@@ -180,47 +182,77 @@
 
 /* ------------------------------------------------------------------ rendered markdown */
 
+/* Reader accents come from the track colour (--tc). */
 .prose-content {
+  --accent: var(--tc);
   color: var(--soft);
   overflow-wrap: break-word;
-  font-size: 1.0625rem;
-  line-height: 1.75;
+  font-size: 1rem;
+  line-height: 1.7;
 }
 @media (min-width: 1024px) {
   .prose-content {
-    font-size: 1.125rem;
-    line-height: 1.8;
+    font-size: 1.0625rem;
+    line-height: 1.75;
   }
 }
 .prose-content > * + * {
   margin-top: 1rem;
 }
-.prose-content h2,
-.prose-content h3,
-.prose-content h4 {
+.prose-content > :is(h2, h3, h4) {
+  margin-top: 2.5rem;
+}
+.prose-content :is(h2, h3, h4) {
   color: var(--text);
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 5.5rem;
+}
+.prose-content :is(h2, h3, h4) + * {
+  margin-top: 1rem;
 }
 .prose-content h2 {
-  margin-top: 2.5rem;
-  font-size: 1.5rem;
+  margin-top: 2.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.375rem;
+  line-height: 1.25;
 }
 .prose-content h3 {
   margin-top: 2rem;
-  font-size: 1.2rem;
+  font-size: 1.125rem;
 }
 .prose-content h4 {
   margin-top: 1.5rem;
-  font-size: 1.05rem;
+  font-size: 1rem;
+}
+/* Terminal-style markers. The empty alt text keeps screen readers from reading them. */
+.prose-content :is(h2, h3, h4)::before {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.7em;
+  margin-right: 0.5em;
+  color: var(--accent);
+}
+.prose-content h2::before {
+  content: '##';
+  content: '##' / '';
+}
+.prose-content h3::before {
+  content: '###';
+  content: '###' / '';
+}
+.prose-content h4::before {
+  content: '####';
+  content: '####' / '';
 }
 .prose-content a {
   color: var(--text);
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: var(--dashed);
+  text-decoration-thickness: 2px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
 }
 .prose-content a:hover {
-  text-decoration-color: currentColor;
+  text-decoration-color: var(--accent);
 }
 .prose-content .heading-anchor {
   margin-left: 0.4em;
@@ -232,16 +264,28 @@
 .prose-content .heading-anchor:focus-visible {
   opacity: 1;
 }
+@media (hover: none) {
+  .prose-content .heading-anchor {
+    display: none;
+  }
+}
 .prose-content ul {
   list-style: disc;
   padding-left: 1.5rem;
 }
 .prose-content ol {
   list-style: decimal;
-  padding-left: 1.5rem;
+  padding-left: 1.75rem;
+}
+.prose-content li::marker {
+  color: var(--accent);
+  font-weight: 600;
 }
 .prose-content li + li {
-  margin-top: 0.25rem;
+  margin-top: 0.4rem;
+}
+.prose-content li > :is(ul, ol) {
+  margin-top: 0.4rem;
 }
 .prose-content strong {
   color: var(--text);
@@ -252,123 +296,225 @@
   margin: 2rem 0;
 }
 .prose-content img {
+  display: block;
   max-width: 100%;
   height: auto;
-  border-radius: var(--radius-md);
+  margin-inline: auto;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border);
+  background: #ffffff;
 }
 .prose-content :not(pre) > code {
   font-family: var(--font-mono);
-  font-size: 0.875em;
-  padding: 0.1em 0.35em;
+  font-size: 0.85em;
+  padding: 0.15em 0.4em;
   border-radius: 6px;
-  background: var(--panel);
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel));
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 .prose-content blockquote {
-  border-left: 3px solid var(--border);
-  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
+  padding: 0.25rem 0 0.25rem 1rem;
   color: var(--muted);
 }
+
+/* Tables: shrink to their content, scroll sideways when too wide (phones). */
 .prose-content table {
   display: block;
+  width: max-content;
+  max-width: 100%;
   overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
   border-collapse: collapse;
-  font-size: 0.95em;
+  font-size: 0.9em;
+  line-height: 1.5;
 }
 .prose-content th,
 .prose-content td {
-  border: 1px solid var(--border);
   padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
   text-align: left;
   vertical-align: top;
+}
+.prose-content :is(th, td):last-child {
+  border-right: 0;
+}
+.prose-content tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.prose-content tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--panel) 45%, transparent);
 }
 .prose-content th {
   background: var(--panel);
   color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.8em;
   font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.prose-content :is(th, td) code {
+  white-space: nowrap;
+}
+.prose-content tbody th {
+  font-family: inherit;
+  font-size: inherit;
 }
 
-/* Code blocks: Shiki colours come from shiki.css classes. */
+/* Code blocks: a small "terminal window". Shiki colours come from shiki.css. */
 .code-block {
   position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--code-bg);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 4%, transparent);
+}
+.code-block::before {
+  content: attr(data-language);
+  display: block;
+  height: 2.5rem;
+  padding-left: 4.5rem;
+  line-height: 2.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(circle 5px at 1.25rem 50%, #ff5f57 98%, transparent),
+    radial-gradient(circle 5px at 2.25rem 50%, #febc2e 98%, transparent),
+    radial-gradient(circle 5px at 3.25rem 50%, #28c840 98%, transparent), var(--panel);
 }
 .prose-content pre,
 .code-block pre {
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   line-height: 1.6;
   overflow-x: auto;
   padding: 1rem 1.25rem;
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
+  border-radius: var(--radius-lg);
+  background: var(--code-bg);
   color: var(--text);
+  tab-size: 2;
+}
+.code-block pre {
+  border: 0;
+  border-radius: 0;
+}
+@media (max-width: 639px) {
+  .prose-content pre,
+  .code-block pre {
+    font-size: 0.75rem;
+    padding: 0.75rem 0.875rem;
+  }
 }
 .copy-button {
   position: absolute;
-  top: 0.5rem;
+  top: 0.4375rem;
   right: 0.5rem;
-  min-height: 2rem;
-  padding: 0.25rem 0.625rem;
+  min-height: 1.75rem;
+  padding: 0.125rem 0.625rem;
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
   border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--soft);
-  opacity: 0;
-  transition: opacity 120ms;
-}
-.code-block:hover .copy-button,
-.copy-button:focus-visible,
-.copy-button[data-copied] {
-  opacity: 1;
-}
-@media (hover: none) {
-  .copy-button {
-    opacity: 1;
-  }
+  transition:
+    background-color 120ms,
+    color 120ms,
+    border-color 120ms;
 }
 .copy-button:hover {
   color: var(--text);
-  background: var(--nav-active);
+  border-color: var(--accent);
+}
+.copy-button[data-copied] {
+  color: var(--status-added);
+  border-color: var(--status-added);
 }
 
 /* Callouts: > [!TIP] / [!NOTE] / [!WARNING]. */
 .callout {
-  border: 1px solid var(--border);
-  border-left-width: 4px;
-  border-radius: var(--radius-md);
+  --c: var(--muted);
+  border: 1px solid color-mix(in srgb, var(--c) 35%, var(--border));
+  border-left: 4px solid var(--c);
+  border-radius: var(--radius-lg);
   padding: 0.75rem 1rem;
-  background: var(--surface);
+  background: color-mix(in srgb, var(--c) 7%, var(--surface));
 }
 .callout > * + * {
   margin-top: 0.5rem;
 }
 .callout-title {
+  font-family: var(--font-mono);
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
+  color: var(--c);
+}
+.callout-title::before {
+  content: '// ';
+  content: '// ' / '';
 }
 .callout-tip {
-  border-left-color: var(--status-added);
-}
-.callout-tip .callout-title {
-  color: var(--status-added);
+  --c: var(--status-added);
 }
 .callout-note {
-  border-left-color: var(--status-renamed);
-}
-.callout-note .callout-title {
-  color: var(--status-renamed);
+  --c: var(--status-renamed);
 }
 .callout-warning {
-  border-left-color: var(--status-modified);
+  --c: var(--status-modified);
 }
-.callout-warning .callout-title {
-  color: var(--status-modified);
+
+/* ------------------------------------------------------------------ reader chrome */
+
+/* Faint dot grid behind the chapter header, fading out downwards. */
+.reader-grid {
+  position: relative;
+  isolation: isolate;
+}
+.reader-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 22rem;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--text) 16%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, #000, transparent);
+}
+.reader-title::after {
+  content: '';
+  display: block;
+  width: 3.5rem;
+  height: 4px;
+  margin-top: 1.25rem;
+  border-radius: 2px;
+  background: var(--tc);
+}
+.reader-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 3px;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: var(--tc);
+  pointer-events: none;
 }
 
 /* Artifact frames fill the screen in "Full size". */

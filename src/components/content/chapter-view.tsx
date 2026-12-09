@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CalendarDays, Clock, ListTree } from 'lucide-react';
 import Link from 'next/link';
 import path from 'node:path';
 import { Chip, DifficultyChip, FormatBadge } from '@/components/ui/chip';
@@ -14,6 +14,7 @@ import { Breadcrumb } from './breadcrumb';
 import { CaseStudySteps } from './case-study-steps';
 import { CodeCopy } from './code-copy';
 import { chapterTypeLabel } from './labels';
+import { ReadingProgress } from './reading-progress';
 import { Reveal } from './reveal';
 import { SearchFilters, searchBody } from './section-page';
 import { Toc, type TocEntry } from './toc';
@@ -163,14 +164,14 @@ function ChapterList({ course, current }: { course: Course; current: string }) {
           <Link
             href={ch.href}
             aria-current={ch.slug === current ? 'page' : undefined}
-            className={`flex min-h-11 items-center gap-2 rounded-md px-2 text-sm ${
+            className={`flex min-h-11 items-start gap-2.5 rounded-md border-l-2 py-2 pr-2 pl-2 text-sm leading-snug ${
               ch.slug === current
-                ? 'bg-nav-active font-semibold text-text'
-                : 'text-soft hover:bg-nav-active hover:text-text'
+                ? 'border-(--tc) bg-nav-active font-semibold text-text'
+                : 'border-transparent text-soft hover:bg-nav-active hover:text-text'
             }`}
           >
             <FormatBadge format={ch.format} />
-            <span className="min-w-0 truncate">{ch.title}</span>
+            <span className="min-w-0 pt-px">{ch.title}</span>
           </Link>
         </li>
       ))}
@@ -187,7 +188,7 @@ function neighbourLabel(chapter: Chapter): string {
 function PrevNext({ prev, next }: { prev?: Chapter; next?: Chapter }) {
   if (!prev && !next) return null;
   const card =
-    'flex min-h-11 flex-col rounded-lg border border-border bg-surface p-4 transition-colors hover:border-(--tc)';
+    'group flex min-h-11 flex-col rounded-xl border border-border bg-surface p-4 transition-colors hover:border-(--tc) hover:bg-nav-active';
   return (
     <nav
       aria-label="Previous and next chapter"
@@ -195,8 +196,11 @@ function PrevNext({ prev, next }: { prev?: Chapter; next?: Chapter }) {
     >
       {prev ? (
         <Link href={prev.href} rel="prev" className={card}>
-          <span className="flex items-center gap-1 text-xs font-semibold text-muted">
-            <ArrowLeft aria-hidden className="size-3.5" />
+          <span className="flex items-center gap-1 font-mono text-xs font-semibold text-muted">
+            <ArrowLeft
+              aria-hidden
+              className="size-3.5 transition-transform group-hover:-translate-x-0.5"
+            />
             Previous {neighbourLabel(prev)}
           </span>
           <span className="mt-1 font-semibold text-text">{prev.title}</span>
@@ -206,9 +210,12 @@ function PrevNext({ prev, next }: { prev?: Chapter; next?: Chapter }) {
       )}
       {next && (
         <Link href={next.href} rel="next" className={`${card} sm:items-end sm:text-right`}>
-          <span className="flex items-center gap-1 text-xs font-semibold text-muted">
+          <span className="flex items-center gap-1 font-mono text-xs font-semibold text-muted sm:justify-end">
             Next {neighbourLabel(next)}
-            <ArrowRight aria-hidden className="size-3.5" />
+            <ArrowRight
+              aria-hidden
+              className="size-3.5 transition-transform group-hover:translate-x-0.5"
+            />
           </span>
           <span className="mt-1 font-semibold text-text">{next.title}</span>
         </Link>
@@ -240,15 +247,10 @@ export async function ChapterView({
           : await noteBody({ chapter, options });
 
   const index = course.chapters.findIndex((c) => c.slug === chapter.slug);
-  const meta = [
-    chapterTypeLabel(chapter),
-    chapter.updated && `Last updated ${formatDate(chapter.updated)}`,
-    chapter.format === 'md' && `~${readingMinutes(chapter.body)} min read`,
-  ].filter(Boolean);
-
   return (
-    <div className={`mx-auto w-full max-w-368 px-4 sm:px-6 ${trackClass(track.slug)}`}>
-      <div className="pt-6">
+    <div className={`reader-grid mx-auto w-full max-w-368 px-4 sm:px-6 ${trackClass(track.slug)}`}>
+      <ReadingProgress targetId={BODY_ID} />
+      <div className="pt-4 sm:pt-6">
         <Breadcrumb
           items={[
             { label: 'Learning Notes', href: '/learning-notes' },
@@ -260,21 +262,24 @@ export async function ChapterView({
 
       {/* The right column only when there is a table of contents (HTML chapters have none). */}
       <div
-        className={`mt-4 grid gap-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-10 ${
-          toc.length > 0 ? 'xl:grid-cols-[14rem_minmax(0,1fr)_14rem]' : ''
+        className={`mt-2 grid gap-6 lg:mt-4 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8 ${
+          toc.length > 0 ? 'xl:grid-cols-[14rem_minmax(0,1fr)_13rem]' : ''
         }`}
       >
         <aside className="print:hidden">
-          <details className="rounded-lg border border-border bg-surface p-2 lg:hidden">
-            <summary className="flex min-h-11 cursor-pointer items-center px-2 font-semibold">
+          <details className="rounded-xl border border-border bg-surface p-2 lg:hidden">
+            <summary className="flex min-h-11 cursor-pointer items-center px-2 font-mono text-sm font-semibold">
               Chapters ({course.chapters.length})
             </summary>
             <nav aria-label="Course chapters" className="mt-2">
               <ChapterList course={course} current={chapter.slug} />
             </nav>
           </details>
-          <nav aria-label="Course chapters" className="sticky top-24 hidden lg:block">
-            <p className="mb-2 px-2 text-xs font-semibold tracking-wider text-muted uppercase">
+          <nav
+            aria-label="Course chapters"
+            className="sticky top-24 hidden max-h-[calc(100vh-8rem)] overflow-y-auto lg:block"
+          >
+            <p className="mb-3 px-2 font-mono text-xs font-semibold tracking-wider text-muted uppercase">
               {course.title}
             </p>
             <ChapterList course={course} current={chapter.slug} />
@@ -283,12 +288,59 @@ export async function ChapterView({
 
         <article
           id={BODY_ID}
-          className="min-w-0"
+          className="mx-auto w-full min-w-0 max-w-224"
           {...searchBody(`${chapter.title} · ${course.title}`)}
         >
           <SearchFilters section="learning-notes" track={track.slug} />
-          <p className="text-sm text-muted">{meta.join(' · ')}</p>
-          <h1 className="mt-2 mb-8 text-3xl font-bold sm:text-4xl">{chapter.title}</h1>
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1.5 font-mono text-xs text-muted">
+            <span className="rounded-full border border-(--tc) bg-(--tt) px-2.5 py-1 font-semibold text-text">
+              {chapterTypeLabel(chapter)}
+            </span>
+            {chapter.updated && (
+              <>
+                {' '}
+                <span aria-hidden>·</span>{' '}
+                <span className="inline-flex items-center gap-1.5">
+                  <CalendarDays aria-hidden className="size-3.5" />
+                  Last updated {formatDate(chapter.updated)}
+                </span>
+              </>
+            )}
+            {chapter.format === 'md' && (
+              <>
+                {' '}
+                <span aria-hidden>·</span>{' '}
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock aria-hidden className="size-3.5" />~{readingMinutes(chapter.body)} min read
+                </span>
+              </>
+            )}
+          </p>
+          <h1 className="reader-title mt-3 mb-8 text-2xl leading-[1.2] font-bold sm:mb-10 sm:text-3xl lg:text-4xl">
+            {chapter.title}
+          </h1>
+          {toc.length > 0 && (
+            <details className="mb-8 rounded-xl border border-border bg-surface p-2 xl:hidden print:hidden">
+              <summary className="flex min-h-11 cursor-pointer items-center gap-2 px-2 font-mono text-sm font-semibold">
+                <ListTree aria-hidden className="size-4 text-(--tc)" />
+                On this page ({toc.length})
+              </summary>
+              <nav aria-label="Page sections" className="mt-1">
+                <ul className="space-y-0.5 text-sm">
+                  {toc.map((h) => (
+                    <li key={h.id}>
+                      <a
+                        href={`#${h.id}`}
+                        className={`flex min-h-11 items-center rounded-md px-2 text-soft hover:bg-nav-active hover:text-text ${h.depth === 3 ? 'pl-6' : ''}`}
+                      >
+                        {h.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </details>
+          )}
           {body}
           <PrevNext prev={course.chapters[index - 1]} next={course.chapters[index + 1]} />
         </article>

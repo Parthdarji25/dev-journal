@@ -31,6 +31,7 @@ export function CodeCopy({ targetId }: { targetId: string }) {
       if (pre.parentElement?.classList.contains('code-block')) return;
       const wrapper = document.createElement('div');
       wrapper.className = 'code-block';
+      wrapper.dataset.language = pre.dataset.language || 'code';
       pre.replaceWith(wrapper);
       wrapper.append(pre);
       const button = document.createElement('button');
