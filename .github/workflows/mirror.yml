@@ -1,0 +1,47 @@
+name: Mirror
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MIRROR_REMOTE_URL: ${{ secrets.MIRROR_REMOTE_URL }}
+    steps:
+      - name: Check the secret
+        id: gate
+        run: |
+          if [ -z "$MIRROR_REMOTE_URL" ]; then
+            echo "MIRROR_REMOTE_URL is not set. Skipping the mirror."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::add-mask::$MIRROR_REMOTE_URL"
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.enabled == 'true'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Copies every branch and tag. The URL (which may hold a token) is never printed.
+      - name: Push to the mirror
+        if: steps.gate.outputs.enabled == 'true'
+        run: |
+          git fetch --quiet origin '+refs/heads/*:refs/mirror/*'
+          git push --force --prune --quiet "$MIRROR_REMOTE_URL"             'refs/mirror/*:refs/heads/*'             'refs/tags/*:refs/tags/*' 2>&1 | sed "s|$MIRROR_REMOTE_URL|<mirror>|g"
+          exit "${PIPESTATUS[0]}"

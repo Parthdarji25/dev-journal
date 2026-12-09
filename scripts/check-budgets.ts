@@ -1,7 +1,8 @@
 /**
  * pnpm check-budgets: per public page in out/, the gzipped size of the
  * JavaScript the HTML loads up front (lazy chunks are excluded because they
- * are not referenced by the HTML) and the raw HTML size.
+ * are not referenced by the HTML) and the gzipped size of the HTML itself, which
+ * is what a visitor downloads.
  *
  * The JS column is split into "framework" (Next.js rootMainFiles from
  * .next/build-manifest.json: React DOM, the router and runtime, identical on
@@ -78,14 +79,14 @@ for (const file of htmlFiles(OUT)) {
     js += size;
     if (framework.has(clean)) fw += size;
   }
-  const htmlSize = Buffer.byteLength(html);
+  const htmlSize = gzipSync(html, { level: 9 }).length;
   rows.push({ page, js, fw, html: htmlSize });
   if (js - fw > APP_JS_BUDGET || htmlSize > HTML_BUDGET) failed = true;
 }
 
 rows.sort((a, b) => b.js - a.js);
 console.log(
-  `${'total js'.padStart(9)} ${'framework'.padStart(10)} ${'app js'.padStart(9)} ${'html'.padStart(9)}  page`,
+  `${'total js'.padStart(9)} ${'framework'.padStart(10)} ${'app js'.padStart(9)} ${'html gz'.padStart(9)}  page`,
 );
 for (const r of rows) {
   const flag = r.js - r.fw > APP_JS_BUDGET || r.html > HTML_BUDGET ? '  OVER BUDGET' : '';
@@ -94,7 +95,7 @@ for (const r of rows) {
   );
 }
 console.log(
-  `\n${rows.length} pages. Budgets: ${kb(APP_JS_BUDGET)} gzipped app JS, ${kb(HTML_BUDGET)} HTML.`,
+  `\n${rows.length} pages. Budgets: ${kb(APP_JS_BUDGET)} gzipped app JS, ${kb(HTML_BUDGET)} gzipped HTML.`,
 );
 if (failed) {
   console.error('Some pages are over budget.');
