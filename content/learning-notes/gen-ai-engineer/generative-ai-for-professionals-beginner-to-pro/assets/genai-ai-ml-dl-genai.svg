@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Arial, sans-serif">
+<rect width="640" height="360" fill="#ffffff"/>
+<circle cx="200" cy="185" r="165" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<circle cx="200" cy="222" r="125" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/>
+<circle cx="200" cy="258" r="88" fill="#fef9c3" stroke="#a16207" stroke-width="3"/>
+<circle cx="200" cy="295" r="48" fill="#fce7f3" stroke="#be185d" stroke-width="3"/>
+<text x="200" y="45" font-size="18" fill="#14532d" text-anchor="middle" font-weight="700">AI</text>
+<text x="200" y="110" font-size="18" fill="#7c2d12" text-anchor="middle" font-weight="700">ML</text>
+<text x="200" y="180" font-size="18" fill="#713f12" text-anchor="middle" font-weight="700">DL</text>
+<text x="200" y="300" font-size="15" fill="#831843" text-anchor="middle" font-weight="700">Gen AI</text>
+<g font-size="14" fill="#0f172a">
+<text x="400" y="62" font-weight="700">AI (superset)</text>
+<text x="400" y="82" fill="#475569">Machines that learn, think and apply logic</text>
+<text x="400" y="132" font-weight="700">ML</text>
+<text x="400" y="152" fill="#475569">Learns patterns from (structured) data</text>
+<text x="400" y="202" font-weight="700">DL</text>
+<text x="400" y="222" fill="#475569">Many-layer neural networks</text>
+<text x="400" y="272" font-weight="700">Gen AI</text>
+<text x="400" y="292" fill="#475569">DL models that create new text,</text>
+<text x="400" y="310" fill="#475569">images, audio and video</text>
+</g>
+</svg>

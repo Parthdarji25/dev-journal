@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" font-family="Arial, sans-serif">
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#334155"/></marker>
+<marker id="r" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#dc2626"/></marker></defs>
+<rect width="640" height="300" fill="#ffffff"/>
+<text x="320" y="28" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="700">GAN: two networks play a game</text>
+<rect x="20" y="105" width="90" height="56" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+<text x="65" y="138" font-size="14" fill="#0f172a" text-anchor="middle">Random noise</text>
+<rect x="160" y="95" width="120" height="76" rx="10" fill="#fed7aa" stroke="#334155" stroke-width="2"/>
+<text x="220" y="128" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="700">Generator</text>
+<text x="220" y="148" font-size="12" fill="#475569" text-anchor="middle">makes fakes</text>
+<rect x="340" y="105" width="90" height="56" rx="10" fill="#fde68a" stroke="#334155" stroke-width="2"/>
+<text x="385" y="128" font-size="14" fill="#0f172a" text-anchor="middle">Fake image</text>
+<rect x="340" y="205" width="90" height="56" rx="10" fill="#bfdbfe" stroke="#334155" stroke-width="2"/>
+<text x="385" y="228" font-size="14" fill="#0f172a" text-anchor="middle">Real image</text>
+<text x="385" y="246" font-size="12" fill="#475569" text-anchor="middle">training data</text>
+<rect x="480" y="130" width="140" height="76" rx="10" fill="#bbf7d0" stroke="#334155" stroke-width="2"/>
+<text x="550" y="162" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="700">Discriminator</text>
+<text x="550" y="182" font-size="12" fill="#475569" text-anchor="middle">real or fake?</text>
+<g stroke="#334155" stroke-width="2" marker-end="url(#a)">
+<line x1="110" y1="133" x2="156" y2="133"/>
+<line x1="280" y1="133" x2="336" y2="133"/>
+<line x1="430" y1="133" x2="476" y2="150"/>
+<line x1="430" y1="233" x2="476" y2="190"/>
+</g>
+<path d="M550 210 Q550 280 220 280 Q220 230 220 176" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#r)"/>
+<text x="390" y="294" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700">feedback: generator improves until fakes pass as real</text>
+</svg>

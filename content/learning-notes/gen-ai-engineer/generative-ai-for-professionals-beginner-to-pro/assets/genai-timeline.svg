@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" font-family="Arial, sans-serif">
+<rect width="640" height="420" fill="#ffffff"/>
+<text x="320" y="28" font-size="18" fill="#0f172a" text-anchor="middle" font-weight="700">AI history at a glance</text>
+<line x1="150" y1="50" x2="150" y2="400" stroke="#334155" stroke-width="3"/>
+<g font-size="15" font-weight="700" fill="#0f172a" text-anchor="end">
+<text x="130" y="75">1950–60</text>
+<text x="130" y="135">1960–70</text>
+<text x="130" y="195">1970–80</text>
+<text x="130" y="255">1980–90</text>
+<text x="130" y="315">1990–2000</text>
+<text x="130" y="375">2000–today</text>
+</g>
+<g stroke="#334155" stroke-width="2">
+<circle cx="150" cy="70" r="8" fill="#bfdbfe"/>
+<circle cx="150" cy="130" r="8" fill="#fde68a"/>
+<circle cx="150" cy="190" r="8" fill="#bbf7d0"/>
+<circle cx="150" cy="250" r="8" fill="#fed7aa"/>
+<circle cx="150" cy="310" r="8" fill="#e9d5ff"/>
+<circle cx="150" cy="370" r="8" fill="#fbcfe8"/>
+</g>
+<g font-size="14" fill="#0f172a">
+<text x="175" y="66" font-weight="700">Rules and the perceptron</text>
+<text x="175" y="86" fill="#475569">Turing, McCarthy, Minsky; hand-written conditions</text>
+<text x="175" y="126" font-weight="700">Expert systems</text>
+<text x="175" y="146" fill="#475569">Decision tree + knowledge base + semantic search</text>
+<text x="175" y="186" font-weight="700">Machine learning is born</text>
+<text x="175" y="206" fill="#475569">Learns from structured data (rows and columns)</text>
+<text x="175" y="246" font-weight="700">Rebirth: neural networks</text>
+<text x="175" y="266" fill="#475569">ANN, backpropagation (Hinton), RNN</text>
+<text x="175" y="306" font-weight="700">ML + early deep learning</text>
+<text x="175" y="326" fill="#475569">AdaBoost, SVM, LSTM, CNN / LeNet (LeCun)</text>
+<text x="175" y="366" font-weight="700">The deep learning era</text>
+<text x="175" y="386" fill="#475569">AlexNet, GANs, Transformer, GPT, BERT, LLMs</text>
+</g>
+</svg>
