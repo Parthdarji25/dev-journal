@@ -316,9 +316,4 @@ text  ->  [ LLM ]  ->  text
 
 ## Resources
 
-See the [Gen AI resources page](/resources/gen-ai-engineer) for books, papers and courses. For this lecture in particular:
-
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762), the original Transformer paper.
-- [Generative Adversarial Networks](https://arxiv.org/abs/1406.2661), the original GAN paper.
-- [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/), the best visual explanation of Transformers.
-- [3Blue1Brown: Neural networks](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi), the maths of neural networks made visual.
