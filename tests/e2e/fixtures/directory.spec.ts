@@ -38,3 +38,61 @@ test.describe('learning directory', () => {
     await expect(page.getByRole('link', { name: /Introduction to the DOM/ })).toBeVisible();
   });
 });
+
+test.describe('directory modal', () => {
+  test('desktop: opens a centred modal with explanation and links, closes with Esc', async ({
+    page,
+  }) => {
+    await page.goto('/learning-directory');
+    const card = page.locator('li', { hasText: 'DOM Manipulation' });
+    await card.getByRole('button', { name: 'Show explanation and links' }).click();
+    const dialog = page.getByRole('dialog', { name: 'DOM Manipulation' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('link', { name: /Introduction to the DOM/ })).toBeVisible();
+    const box = await dialog.boundingBox();
+    expect(box).not.toBeNull();
+    // Centred card, not full width.
+    expect(box!.width).toBeLessThan(700);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(card.getByRole('button', { name: 'Show explanation and links' })).toBeFocused();
+  });
+
+  test('closes with the close button and with a click on the backdrop', async ({ page }) => {
+    await page.goto('/learning-directory');
+    const open = page.getByRole('button', { name: 'Show explanation and links' }).first();
+    await open.click();
+    await page.getByRole('button', { name: 'Close' }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await open.click();
+    await page.mouse.click(5, 5);
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+  });
+});
+
+test.describe('directory modal on a phone', () => {
+  test.use({ viewport: { width: 375, height: 667 } });
+
+  test('is a full-width sheet that fits the screen and scrolls inside', async ({ page }) => {
+    await page.goto('/learning-directory');
+    await page.getByRole('button', { name: 'Show explanation and links' }).first().click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    const box = await dialog.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.width).toBeLessThanOrEqual(375);
+    expect(box!.y + box!.height).toBeLessThanOrEqual(667);
+    const close = page.getByRole('button', { name: 'Close' });
+    const closeBox = await close.boundingBox();
+    expect(closeBox!.width).toBeGreaterThanOrEqual(44);
+    expect(closeBox!.height).toBeGreaterThanOrEqual(44);
+    // The page behind does not scroll sideways.
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+    await close.click();
+    await expect(dialog).toHaveCount(0);
+  });
+});

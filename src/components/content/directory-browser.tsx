@@ -1,10 +1,9 @@
 'use client';
 
-import { ExternalLink } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { buttonClass } from '@/components/ui/styles';
 import { LETTERS } from '@/lib/directory';
 import { trackClass } from '@/lib/nav';
+import { DirectoryDetails, DirectoryModal } from './directory-modal';
 
 export interface DirectoryItem {
   /** "<track>--<slug>": the card's DOM id and page anchor. */
@@ -25,14 +24,6 @@ const pill = (active: boolean) =>
       : 'border-border bg-surface text-soft hover:bg-nav-active hover:text-text'
   }`;
 
-function domain(url: string): string {
-  try {
-    return new URL(url).hostname.replace(/^www\./, '');
-  } catch {
-    return url;
-  }
-}
-
 /**
  * A to Z bar, track filter and text filter over the topics. `explanations[i]` is
  * the server-rendered explanation of `items[i]`; items arrive sorted by title.
@@ -49,7 +40,7 @@ export function DirectoryBrowser({
   const [track, setTrack] = useState('all');
   const [letter, setLetter] = useState('all');
   const [query, setQuery] = useState('');
-  const [open, setOpen] = useState<Set<string>>(() => new Set());
+  const [openId, setOpenId] = useState<string | null>(null);
 
   // A link to "#<track>--<topic>" (track hub, search result) opens that topic.
   useEffect(() => {
@@ -60,7 +51,7 @@ export function DirectoryBrowser({
       setTrack('all');
       setLetter('all');
       setQuery('');
-      setOpen((prev) => new Set(prev).add(id));
+      setOpenId(id);
       requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }));
     };
     openFromHash();
@@ -88,15 +79,7 @@ export function DirectoryBrowser({
   const groups = [...new Set(visible.map(({ item }) => item.letter))];
   const alphabet = lettersWithItems.has('#') ? [...LETTERS, '#'] : LETTERS;
 
-  function toggle(id: string) {
-    setOpen((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  }
-
+  const openItem = items.find((i) => i.id === openId);
   const trackCount = (slug: string) => items.filter((i) => i.track === slug).length;
 
   return (
@@ -200,7 +183,6 @@ export function DirectoryBrowser({
                 {visible
                   .filter(({ item }) => item.letter === l)
                   .map(({ item, index }) => {
-                    const isOpen = open.has(item.id);
                     return (
                       <li
                         key={item.id}
@@ -218,44 +200,15 @@ export function DirectoryBrowser({
                         <p className="mt-2 text-soft">{item.summary}</p>
                         <button
                           type="button"
-                          aria-expanded={isOpen}
-                          aria-controls={`${item.id}-more`}
-                          onClick={() => toggle(item.id)}
+                          aria-haspopup="dialog"
+                          onClick={() => setOpenId(item.id)}
                           className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-text underline-offset-4 hover:underline print:hidden"
                         >
-                          {isOpen ? 'Hide explanation' : 'Show explanation and links'}
+                          Show explanation and links
                         </button>
-                        <div
-                          id={`${item.id}-more`}
-                          className={isOpen ? 'mt-1' : 'hidden print:block'}
-                        >
-                          {explanations[index]}
-                          {item.resources.length > 0 && (
-                            <div className="mt-4">
-                              <p className="text-sm font-semibold text-muted">Learn more</p>
-                              <ul className="mt-1 space-y-1">
-                                {item.resources.map((r) => (
-                                  <li key={r.url}>
-                                    <a
-                                      href={r.url}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      className={`${buttonClass.secondary} !min-h-11 w-full justify-start sm:w-auto`}
-                                    >
-                                      <ExternalLink aria-hidden className="size-4 shrink-0" />
-                                      <span>{r.title}</span>
-                                      <span className="text-xs font-normal text-muted">
-                                        {domain(r.url)}
-                                      </span>
-                                    </a>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          )}
-                          {item.updated && (
-                            <p className="mt-3 text-xs text-muted">Last updated {item.updated}</p>
-                          )}
+                        {/* Printing shows every explanation; on screen it lives in the modal. */}
+                        <div className="hidden print:block">
+                          <DirectoryDetails item={item} explanation={explanations[index]} />
                         </div>
                       </li>
                     );
@@ -264,6 +217,15 @@ export function DirectoryBrowser({
             </section>
           ))}
         </div>
+      )}
+
+      {openItem && (
+        <DirectoryModal
+          key={openItem.id}
+          item={openItem}
+          explanation={explanations[items.indexOf(openItem)]}
+          onClose={() => setOpenId(null)}
+        />
       )}
     </div>
   );
